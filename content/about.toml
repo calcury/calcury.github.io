@@ -3,10 +3,10 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Computational physics",
-  "Numerical analysis",
-  "Open quantum systems",
-  "Statistical mechanics"
+  "AI Watermarking and Content Provenance",
+  "Large Language Model Safety",
+  "Representation Learning and Analysis",
+  "Multimodal Learning"
 ]
 
 # The home page is made of sections, in this order. To remove one, delete its block.

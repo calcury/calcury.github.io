@@ -8,6 +8,11 @@ main section[data-active-panel] {
   margin-block: 0;
 }
 
+/* Each panel opens independently, without waiting for the preceding panels. */
+main .grid > div > section[id] .animate-fade-up {
+  animation-delay: 0s;
+}
+
 main .grid:has(> div > section[data-active-panel]:not(#about)) {
   display: block;
   max-width: 56rem;

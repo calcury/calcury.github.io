@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, type RefObject } from 'react';
 import Link from '@/Link';
 import { isPagePath, usePage } from '@/page-context';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -57,19 +57,32 @@ function foldMenu(nav: HTMLElement) {
   nav.toggleAttribute('data-folded', isCut || isWrapped);
 }
 
-/** The entries next to each other, with a mark that moves to the one under the mouse. */
+type MarkRect = {
+  left: number;
+  width: number;
+  top: number;
+  height: number;
+};
+
+/** Measures an entry element inside the menu container. Without a width, the menu is folded. */
+function readEntryRect(container: HTMLElement | null, href: string | null): MarkRect | null {
+  const entry = href && container?.querySelector<HTMLElement>(`[data-nav-href="${CSS.escape(href)}"]`);
+  return entry && entry.offsetWidth ? { left: entry.offsetLeft, width: entry.offsetWidth, top: entry.offsetTop, height: entry.offsetHeight } : null;
+}
+
+/** The entries next to each other: the active mark stays on the current page while a softer hover mark glides under the mouse. */
 function WideMenu({ items, isActive, onChoose, nav }: MenuProps & { nav: RefObject<HTMLElement | null> }) {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const container = useRef<HTMLDivElement>(null);
-  const [mark, setMark] = useState<{ left: number; width: number; top: number; height: number } | null>(null);
+  const [activeMark, setActiveMark] = useState<MarkRect | null>(null);
+  const [hoverMark, setHoverMark] = useState<MarkRect | null>(null);
   const activeHref = items.find(isActive)?.href ?? null;
-  const markedHref = hoveredHref ?? activeHref;
+  const shownHoverHref = hoveredHref && hoveredHref !== activeHref ? hoveredHref : null;
 
-  const measureMark = useCallback(() => {
-    const entry = markedHref && container.current?.querySelector<HTMLElement>(`[data-nav-href="${CSS.escape(markedHref)}"]`);
-    // Without a width, the menu is folded
-    setMark(entry && entry.offsetWidth ? { left: entry.offsetLeft, width: entry.offsetWidth, top: entry.offsetTop, height: entry.offsetHeight } : null);
-  }, [markedHref]);
+  const measureMarks = useCallback(() => {
+    setActiveMark(readEntryRect(container.current, activeHref));
+    setHoverMark(readEntryRect(container.current, shownHoverHref));
+  }, [activeHref, shownHoverHref]);
 
   // The language, the font and the window change how wide everything is
   useEffect(() => {
@@ -79,7 +92,7 @@ function WideMenu({ items, isActive, onChoose, nav }: MenuProps & { nav: RefObje
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         foldMenu(nav.current!);
-        measureMark();
+        measureMarks();
       });
     });
     for (const element of [nav.current!, nav.current!.querySelector('a')!, container.current!]) observer.observe(element);
@@ -87,7 +100,7 @@ function WideMenu({ items, isActive, onChoose, nav }: MenuProps & { nav: RefObje
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [nav, items, measureMark]);
+  }, [nav, items, measureMarks]);
 
   return (
     <div
@@ -95,14 +108,33 @@ function WideMenu({ items, isActive, onChoose, nav }: MenuProps & { nav: RefObje
       className="relative hidden lg:flex group-data-folded/nav:hidden flex-wrap items-baseline gap-x-1 ml-7"
       onMouseLeave={() => setHoveredHref(null)}
     >
-      {mark && (
+      {activeMark && (
         <motion.div
-          className={cn('absolute menu-mark pointer-events-none', hoveredHref && hoveredHref !== activeHref && 'opacity-70')}
+          className="absolute menu-mark pointer-events-none"
           initial={false}
-          animate={mark}
-          transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+          animate={activeMark}
+          transition={{ type: 'spring', stiffness: 380, damping: 32, mass: 0.9 }}
         />
       )}
+      <AnimatePresence>
+        {hoverMark && (
+          <motion.div
+            key="nav-hover-mark"
+            className="absolute menu-mark menu-hover-mark pointer-events-none"
+            initial={{ opacity: 0, scale: 0.96, ...hoverMark }}
+            animate={{ opacity: 0.65, scale: 1, ...hoverMark }}
+            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16, ease: 'easeOut' } }}
+            transition={{
+              type: 'spring',
+              stiffness: 420,
+              damping: 34,
+              mass: 0.85,
+              opacity: { duration: 0.18, ease: 'easeOut' },
+              scale: { duration: 0.18, ease: 'easeOut' },
+            }}
+          />
+        )}
+      </AnimatePresence>
       {items.map((item, index) => (
         <ContentLink
           key={index}
@@ -113,10 +145,10 @@ function WideMenu({ items, isActive, onChoose, nav }: MenuProps & { nav: RefObje
           onClick={() => onChoose(item)}
           onMouseEnter={() => setHoveredHref(item.href)}
           className={cn(
-            'relative px-3 py-2 text-sm font-medium whitespace-nowrap rounded-control-lg transition-colors duration-150',
+            'relative px-3 py-2 text-sm font-medium whitespace-nowrap rounded-control-lg transition-[color,transform] duration-200 ease-out active:scale-[0.97]',
             isActive(item) || hoveredHref === item.href ? 'text-primary' : 'text-neutral-600',
             // Until the mark knows its place
-            !mark && isActive(item) && 'menu-mark'
+            !activeMark && isActive(item) && 'menu-mark'
           )}
         >
           <MenuText item={item} />

@@ -33,7 +33,7 @@ describe('links under the photo', () => {
   });
 
   it('write to an e-mail address, with or without "mailto:"', () => {
-    const expected = { url: 'mailto:ada@example.org', detail: ['ada (at) example.org'] };
+    const expected = { url: 'mailto:ada@example.org', detail: ['ada@example.org'] };
     for (const address of ['ada@example.org', 'mailto:ada@example.org', 'MAILTO: ada@example.org']) {
       assert.deepEqual(links(`email = "${address}"`).map(({ url, detail }) => ({ url, detail })), [expected]);
     }

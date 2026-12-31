@@ -25,7 +25,7 @@ function loadProfileLinks(locale?: string): ProfileLink[] {
   const { location, location_url, location_details } = social;
 
   const emailLink = (address: string): ProfileLink => ({
-    label: profile.email, icon: resolveIcon('mail'), url: `mailto:${address}`, detail: [address.replace('@', ' (at) ')], action: profile.sendEmail,
+    label: profile.email, icon: resolveIcon('mail'), url: `mailto:${address}`, detail: [address], action: profile.sendEmail,
   });
   const addressLines = textsOf(location_details);
   const locationLink = (): ProfileLink => ({

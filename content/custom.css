@@ -75,9 +75,15 @@ html {
 
   .profile {
     --profile-top: calc(var(--spacing) * 20 + var(--home-gap));
-    --photo-size: 16rem;
     position: sticky;
-    top: clamp(1rem, calc(100dvh - 43.5rem), var(--profile-top));
+    top: var(--profile-top);
+    /* Allow one pixel for rounding at the end of the document. */
+    max-height: calc(100dvh - var(--profile-top) - var(--home-gap) - var(--footer-height) - 1px);
+    overflow-y: auto;
+    scroll-padding-top: 0;
+    /* Keep the avatar shadow and hover effects inside the scroll area. */
+    padding-inline: 1rem;
+    margin-inline: -1rem;
   }
 
   .profile > .mb-6 {

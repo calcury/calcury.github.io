@@ -1,4 +1,62 @@
 <script>
+document.documentElement.setAttribute('data-shared-home', '');
+
+(() => {
+  // Preserve old bookmarks, including links to a translated section.
+  const old = location.pathname.match(/^(.*?\/)(?:(zh)\/)?(publications|projects|blog|cv)?\/?$/);
+  if (old && (old[2] || old[3])) {
+    try {
+      localStorage.setItem('locale-storage', old[2] || 'en');
+    } catch {}
+    location.replace(old[1] + location.search + (old[3] ? '#' + old[3] : location.hash));
+    return;
+  }
+
+  // Keep PRISM's section links as fallbacks, but store the selected panel in history.
+  const panels = () => [...document.querySelectorAll('main .grid > div > section[id]')];
+  const current = () => document.querySelector('main section[data-active-panel]')?.id;
+
+  function show(id) {
+    const sections = panels();
+    if (!sections.some(section => section.id === id)) return;
+    for (const section of sections) {
+      section.hidden = section.id !== id;
+      section.toggleAttribute('data-active-panel', !section.hidden);
+    }
+    const address = location.hash === '#' + id ? location.pathname + location.search : undefined;
+    history.replaceState({ ...history.state, panel: id }, '', address);
+  }
+
+  function restore() {
+    show(history.state?.panel || location.hash.slice(1) || current() || 'about');
+  }
+
+  document.addEventListener('DOMContentLoaded', restore);
+  window.addEventListener('popstate', restore);
+  window.addEventListener('prism:address', restore);
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('nav a:not([hreflang])');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const id = link.hash.slice(1) || 'about';
+    if (!panels().some(section => section.id === id)) return;
+
+    event.preventDefault();
+    // The site title also returns home. Use the menu's own selection handler.
+    if (link.closest('.mr-auto')) {
+      link.closest('nav').querySelector('[data-nav-href="/"]').click();
+      return;
+    }
+    if (current() !== id) {
+      window.prismPlaces?.keep();
+      history.pushState({ panel: id, locale: document.documentElement.lang }, '', location.pathname);
+      show(id);
+      window.prismPlaces?.arrive();
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, true);
+})();
+
 (() => {
   const items = [
     { sel: 'nav .mr-auto > a', scale: 1, y: -1.5, speed: 10 },

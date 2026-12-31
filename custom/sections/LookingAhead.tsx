@@ -4,6 +4,7 @@ import { Markdown, useLocale, type SectionProps } from '@/custom';
 import { usePaperChoice } from '@/components/publications/usePaperChoice';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { everything, type PaperFilter } from '@/lib/paperList';
+import { usePage } from '@/page-context';
 
 const paperFilters: PaperFilter[] = ['search', 'year', 'type', 'keywords'];
 const blogFilters: PaperFilter[] = ['search', 'keywords'];
@@ -12,7 +13,8 @@ const field = 'w-full rounded-control-lg border border-neutral-200 bg-surface px
 export default function LookingAhead({ props, content }: SectionProps<{ blog?: boolean }>) {
     const { blog, publications } = useMessages();
     const isChinese = useLocale().startsWith('zh');
-    const [choice, change] = usePaperChoice(props.blog ? blogFilters : paperFilters, true);
+    const { path } = usePage();
+    const [choice, change] = usePaperChoice(props.blog ? blogFilters : paperFilters, path !== '/');
     const [expanded, setExpanded] = useState<boolean>();
     const hasFilters = Boolean(choice.year || choice.type || choice.keyword.trim());
     const showFilters = expanded ?? hasFilters;

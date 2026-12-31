@@ -5,6 +5,8 @@ import { hydrateRoot } from 'react-dom/client';
 import App, { type AppProps, type PageData } from './App';
 import { useAnnouncer } from './announcer';
 import { ARRIVAL_KEY } from '@/lib/bootstrapScripts';
+import { LOCALE_STORAGE_KEY } from '@/lib/i18n/config';
+import { recall, remember } from '@/lib/storage';
 import { places } from './place';
 
 interface LoadedPage {
@@ -151,31 +153,44 @@ function Site({ first }: { first: PageData }) {
   const [arrival, setArrival] = useState<AppProps['arrival']>();
   const [scroll, setScroll] = useState<{ hash: string; samePage: boolean } | null>(null);
   const latest = useRef(0);
+  // A shared homepage loads translations from their own files, but keeps one address.
+  const sharedHome = first.path === '/' && first.root === './' && first.layout.onePage && document.documentElement.hasAttribute('data-shared-home');
+  const activeAddress = useRef(here.shown);
+  const homeAddress = useRef(here.shown);
 
   const show = useCallback(async (url: URL, push: boolean) => {
     const request = ++latest.current;
-    const samePage = addressOf(url) === here.shown;
+    const samePage = addressOf(url) === activeAddress.current;
     // A page that still scrolls would take the next one along
     if (!samePage && push) window.scrollTo({ top: window.scrollY, behavior: 'instant' });
 
     const apply = (next: LoadedPage) => {
       const needsBrowser = next.hasScripts && !samePage;
       // Visitors who change the language stay where they are on the page
-      const before = samePage ? next.data : (pages.get(here.shown) as LoadedPage).data;
+      const before = samePage ? next.data : (pages.get(activeAddress.current) as LoadedPage).data;
       const translated = !samePage && before.path === next.data.path;
+      const shared = sharedHome && before.path === '/' && next.data.path === '/';
 
       if (push) {
         here.keep();
         if (needsBrowser && !translated) return load(url);
         const place = translated ? here.placeForLanguage() : null;
-        if (url.href === window.location.href) window.history.replaceState(place, '');
+        if (shared && translated) {
+          window.history.pushState({ ...place, panel: history.state?.panel }, '');
+        } else if (url.href === window.location.href) window.history.replaceState(place, '');
         else window.history.pushState(place, '', url);
       }
       if (needsBrowser) return load();
 
       if (!samePage) replaceHead(next);
+      activeAddress.current = addressOf(url);
+      if (shared) {
+        const { locale } = next.data.layout.language;
+        remember(LOCALE_STORAGE_KEY, locale);
+        history.replaceState({ ...history.state, locale }, '');
+      }
       flushSync(() => {
-        setPage(next.data);
+        setPage(shared ? { ...next.data, root: first.root } : next.data);
         // Otherwise what is on the page would come in again
         if (before.path !== next.data.path) setArrival(isNear(before, next.data) ? (push ? 'near' : 'near back') : push ? undefined : 'back');
         setScroll(push && !translated ? { hash: url.hash, samePage } : null);
@@ -193,10 +208,13 @@ function Site({ first }: { first: PageData }) {
     } catch {
       if (request !== latest.current) return;
       // The browser shows what is there, such as a file or the 404 page
+      if (sharedHome && first.layout.language.all.some(({ folder }) =>
+        addressOf(url) === new URL(folder || './', homeAddress.current).href
+      )) return;
       if (push) window.location.assign(url.origin + url.pathname.replace(/\/$/, '') + url.search + url.hash);
       else window.location.reload();
     }
-  }, []);
+  }, [first, sharedHome]);
 
   const navigate = useCallback((url: URL) => void show(url, true), [show]);
   const prefetch = useCallback((url: URL) => {
@@ -207,10 +225,24 @@ function Site({ first }: { first: PageData }) {
 
   useEffect(() => {
     const start = { data: first, head: headTags(document).map((tag) => tag.cloneNode(true) as Element), hasScripts: hasScripts(document) };
-    const goBack = () => void show(new URL(window.location.href), false);
+    const { language } = first.layout;
+    const homeFor = (locale: string) => {
+      const folder = language.all.find(item => item.locale === locale)?.folder;
+      return new URL(folder || './', homeAddress.current);
+    };
+    const goBack = () => {
+      const atHome = sharedHome && addressOf(window.location) === homeAddress.current;
+      void show(atHome ? homeFor(history.state?.locale) : new URL(window.location.href), false);
+    };
     window.addEventListener('popstate', goBack);
 
     pages.set(here.shown, start);
+    if (sharedHome) {
+      const preferred = history.state?.locale || recall(LOCALE_STORAGE_KEY) || navigator.language.split('-')[0];
+      const home = homeFor(preferred);
+      if (home.href !== homeAddress.current) void show(home, false);
+      else history.replaceState({ ...history.state, locale: language.locale }, '');
+    }
     if (isUnknownAddress(first)) {
       findPlace(start).then((found) => {
         // The visitor may have left already
@@ -221,7 +253,7 @@ function Site({ first }: { first: PageData }) {
       }, () => {});
     }
     return () => window.removeEventListener('popstate', goBack);
-  }, [first, show]);
+  }, [first, show, sharedHome]);
 
   useLayoutEffect(() => {
     if (scroll) scrollToTarget(scroll.hash, scroll.samePage, page.view !== 'not-found');

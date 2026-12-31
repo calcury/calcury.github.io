@@ -3,6 +3,21 @@ html {
   overscroll-behavior-y: none;
 }
 
+/* The single-page menu displays one section at a time. */
+main section[data-active-panel] {
+  margin-block: 0;
+}
+
+main .grid:has(> div > section[data-active-panel]:not(#about)) {
+  display: block;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+main .grid:has(> div > section[data-active-panel]:not(#about)) > div:has(> .profile) {
+  display: none;
+}
+
 /* Use the classic avatar size when the sidebar has enough room. */
 .profile {
   --photo-size: 16rem;

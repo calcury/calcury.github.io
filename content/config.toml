@@ -36,7 +36,7 @@ linkedin = "https://www.linkedin.com/in/calcury"
 # The like button under your photo. It only remembers the click in the visitor's browser and counts nothing.
 enable_likes = true
 # Shows all pages below each other on the home page. The blog keeps its own page.
-enable_one_page_mode = false
+enable_one_page_mode = true
 
 # What you leave out here comes from the theme
 [theme]
@@ -64,10 +64,11 @@ enabled = true
 locales = ["zh", "en"]
 default_locale = "en"
 # How the home page opens: "auto" is the language of the visitor's browser, "fixed" is fixed_locale for everyone
-mode = "auto"
+# The shared homepage chooses the language after loading, without a redirect.
+mode = "fixed"
 fixed_locale = "en"
 # Remembers which language a visitor chose
-persist = true
+persist = false
 # Shows the button for the language at the top
 switcher = true
 

@@ -86,7 +86,8 @@ href = "/cv"
 
 # 页脚默认显示更新日期和“由 PRISM 构建”，也可在上方添加文字和链接。
 [footer]
-text = "© 蒋圣钦"
+text = "© 2026 蒋圣钦. All rights reserved."
+show_date = false
 
 # [[footer.links]]
 # label = "隐私说明"

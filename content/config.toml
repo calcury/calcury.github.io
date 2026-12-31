@@ -6,7 +6,7 @@
 [site]
 title = "Shengqin Jiang"
 description = "Shengqin Jiang is a Computer Science undergraduate at the University of Nottingham, Ningbo China."
-favicon = "/favicon.svg"
+favicon = "/favicon.png"
 # The date at the bottom is the day on which the website was made. This line shows another text there.
 # last_updated = "December 2026"
 # The address of your finished website. RSS, search engines, Google Scholar and previews of shared links need it.
@@ -150,8 +150,8 @@ href = "/cv"
 
 # The bottom of the page has the date and "Built with PRISM". A text and links of your own can stand above them.
 [footer]
-text = "© Shengqin Jiang"
-# show_date = false     # leaves out the date
+text = "© 2026 Shengqin Jiang. All rights reserved."
+show_date = false     # leaves out the date
 
 # [[footer.links]]
 # label = "Privacy"

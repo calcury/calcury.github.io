@@ -1,0 +1,84 @@
+<script>
+(() => {
+  const items = [
+    { sel: 'nav .mr-auto > a', scale: 1, y: -1.5, speed: 10 },
+    { sel: '.profile > .aspect-square', scale: 1.025, y: -3, speed: 6.5 },
+    { sel: '.profile > .text-center', scale: 1, y: -3, speed: 8 },
+    { sel: '.profile [data-profile-icon]', scale: 1.14, y: -2, speed: 12 },
+    { sel: '.profile [data-like-button]', scale: 1.05, y: -1.5, speed: 12 },
+    { sel: '.profile .panel', scale: 1.015, y: -2, speed: 8 },
+  ];
+  const state = new WeakMap();
+  const active = new Set();
+  let raf = 0;
+  let last = 0;
+  let ready = document.readyState === 'complete';
+
+  if (!ready) {
+    window.addEventListener('load', () => {
+      ready = true;
+    }, { once: true });
+  }
+
+  const getState = (el, cfg) => {
+    let s = state.get(el);
+    if (!s) {
+      s = { el, cfg, scale: 1, y: 0, target: 0 };
+      state.set(el, s);
+    }
+    return s;
+  };
+
+  const tick = (now) => {
+    const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+    last = now;
+    for (const s of active) {
+      if (!s.el.isConnected) {
+        active.delete(s);
+        continue;
+      }
+      const k = 1 - Math.exp(-s.cfg.speed * dt);
+      const ts = s.target ? s.cfg.scale : 1;
+      const ty = s.target ? s.cfg.y : 0;
+      s.scale += (ts - s.scale) * k;
+      s.y += (ty - s.y) * k;
+      if (Math.abs(ts - s.scale) < 0.0005 && Math.abs(ty - s.y) < 0.02) {
+        s.scale = ts;
+        s.y = ty;
+        active.delete(s);
+      }
+      s.el.style.transform =
+        s.scale === 1 && s.y === 0
+          ? ''
+          : `translate3d(0, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(4)})`;
+    }
+    raf = active.size ? requestAnimationFrame(tick) : 0;
+  };
+
+  const wake = () => {
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  };
+
+  const setHover = (event, entering) => {
+    if (!ready) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const related = event.relatedTarget;
+    for (const cfg of items) {
+      const el = target.closest(cfg.sel);
+      if (!el) continue;
+      if (related instanceof Node && el.contains(related)) continue;
+      const s = getState(el, cfg);
+      s.target = entering ? 1 : 0;
+      active.add(s);
+      wake();
+    }
+  };
+
+  document.addEventListener('pointerover', (e) => setHover(e, true), { passive: true });
+  document.addEventListener('pointerout', (e) => setHover(e, false), { passive: true });
+})();
+</script>

@@ -3,9 +3,57 @@ html {
   overscroll-behavior-y: none;
 }
 
-/* The phone layout stacks the profile above the main content. */
+/* Keep the profile avatar at the original PRISM classic size (16rem) and give the text below a clear hierarchy. */
 .profile {
+  --photo-size: 16rem;
   position: static;
+}
+
+.profile > .text-center {
+  max-width: var(--photo-size);
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  will-change: transform;
+}
+
+.profile .panel {
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  scale: 1 !important;
+  transition: box-shadow 0.4s ease, border-color 0.3s ease !important;
+}
+
+.profile .panel:hover {
+  transform: none;
+}
+
+.profile > .text-center h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+}
+
+.profile > .text-center > div:nth-of-type(1) {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  text-wrap: balance;
+}
+
+.profile > .text-center > div:nth-of-type(2) {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+
+:lang(zh) .profile > .text-center h1 {
+  letter-spacing: 0.04em;
 }
 
 @media screen and (min-width: 64rem) {
@@ -27,18 +75,13 @@ html {
 
   .profile {
     --profile-top: calc(var(--spacing) * 20 + var(--home-gap));
-    --photo-size: clamp(8rem, 100dvh - 41rem, 16rem);
+    --photo-size: 16rem;
     position: sticky;
-    top: var(--profile-top);
-    max-height: calc(100dvh - var(--profile-top) - var(--home-gap) - var(--footer-height));
-    overflow-y: auto;
-    scroll-padding-top: 0;
-    padding-inline: 0.75rem;
-    margin-inline: -0.75rem;
+    top: clamp(1rem, calc(100dvh - 43.5rem), var(--profile-top));
   }
 
   .profile > .mb-6 {
-    margin-bottom: clamp(0.75rem, 100dvh - 58rem, 1.5rem);
+    margin-bottom: clamp(1rem, 100dvh - 56rem, 1.5rem);
   }
 }
 
@@ -101,6 +144,14 @@ html {
   }
 }
 
+/* Fix top-left brand link hover glitch caused by Tailwind hover:scale-105 + line-clamp-2 + missing scale transition. */
+html nav .mr-auto > a {
+  scale: 1 !important;
+  transform-origin: left center;
+  will-change: transform;
+  transition: color 0.25s ease !important;
+}
+
 /* Softer styling for the floating hover highlight in the top navigation bar */
 .menu-hover-mark {
   box-shadow: inset 0 -1px color-mix(in srgb, var(--menu-line) 55%, transparent);
@@ -112,6 +163,22 @@ button {
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* rAF in content/head.html drives transform on profile icons and like button; only transition color/background here. */
+html .profile [data-profile-icon] {
+  transition: color 0.2s ease !important;
+}
+
+html .profile [data-like-button] {
+  transition: color 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Disable Tailwind's CSS hover:scale-105 on the avatar so the rAF script in content/head.html drives it smoothly. */
+html .profile > .aspect-square {
+  will-change: transform;
+  scale: 1 !important;
+  transition: box-shadow 0.5s ease !important;
 }
 
 /* Subtle lift on cards and panels */
@@ -129,10 +196,25 @@ button {
     scroll-behavior: auto;
   }
 
-  a,
-  button,
-  .card,
-  .panel {
-    transition: none;
+  /* rAF in content/head.html drives transform on the avatar and profile text directly; only smooth box-shadow here. */
+  html .profile > .aspect-square {
+    transition: box-shadow 0.5s ease !important;
+  }
+
+  html .profile > .text-center {
+    transition: none !important;
+  }
+
+  html .profile .panel {
+    transition: box-shadow 0.4s ease, border-color 0.3s ease !important;
+  }
+
+  html .card {
+    transition: transform 0.28s ease, scale 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+  }
+
+  html a,
+  html button {
+    transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease, transform 0.22s ease !important;
   }
 }

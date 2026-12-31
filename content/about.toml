@@ -17,24 +17,9 @@ source = "bio.md"
 title = "About"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "Selected Publications"
-filter = "selected"
-limit = 5
-
-[[sections]]
-id = "news"
-type = "list"
-title = "News"
-source = "news.toml"
-
-# The newest posts of the blog
-[[sections]]
-id = "posts"
-type = "posts"
-title = "From the blog"
-limit = 2
+id = "looking-ahead"
+type = "markdown"
+source = "looking-ahead.md"
 
 # There are also cards, timelines, galleries, buttons, maps and videos. All of them work on every page:
 # https://github.com/xyjoey/PRISM/wiki/Pages-and-sections

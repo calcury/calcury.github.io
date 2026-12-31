@@ -17,24 +17,9 @@ source = "bio.md"
 title = "关于我"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "精选论文"
-filter = "selected"
-limit = 5
-
-[[sections]]
-id = "news"
-type = "list"
-title = "动态"
-source = "news.toml"
-
-# 博客的最新文章
-[[sections]]
-id = "posts"
-type = "posts"
-title = "最新文章"
-limit = 2
+id = "looking-ahead"
+type = "markdown"
+source = "looking-ahead.md"
 
 # 其他区块：卡片、时间线、图库、按钮、地图和视频，适用于所有页面，写法见
 # https://github.com/xyjoey/PRISM/wiki/页面和区块

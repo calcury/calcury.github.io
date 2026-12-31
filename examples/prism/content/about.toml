@@ -1,0 +1,40 @@
+type = "about"
+title = "About"
+
+[profile]
+research_interests = [
+  "AI Watermarking and Content Provenance",
+  "Large Language Model Safety",
+  "Representation Learning and Analysis",
+  "Multimodal Learning"
+]
+
+# The home page is made of sections, in this order. To remove one, delete its block.
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "About"
+
+[[sections]]
+id = "featured_publications"
+type = "publications"
+title = "Selected Publications"
+filter = "selected"
+limit = 5
+
+[[sections]]
+id = "news"
+type = "list"
+title = "News"
+source = "news.toml"
+
+# The newest posts of the blog
+[[sections]]
+id = "posts"
+type = "posts"
+title = "From the blog"
+limit = 2
+
+# There are also cards, timelines, galleries, buttons, maps and videos. All of them work on every page:
+# https://github.com/xyjoey/PRISM/wiki/Pages-and-sections

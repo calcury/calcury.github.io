@@ -1,4 +1,3 @@
-type = "blog"
+type = "text"
 title = "博客"
-description = "关于方法、程序和教学的笔记。"
-source = "blog"
+source = "looking-ahead.md"

@@ -1,0 +1,625 @@
+@import "tailwindcss" source("../");
+@import "./fonts.css";
+@import "./markdown.css";
+@import "./blog.css";
+
+/* Components of the owner */
+@source "../../../custom";
+
+/* The colours, fonts and sizes of the chosen theme are in the <head> of every page: see lib/theme/css.ts. */
+
+@custom-variant dark {
+  @media not print {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
+
+/* While text can stand behind the menu bar. Without scripts nobody knows, so it is always so. */
+@custom-variant scrolled {
+  :root[data-scrolled] & {
+    @slot;
+  }
+
+  @media (scripting: none) {
+    @slot;
+  }
+}
+
+@theme inline {
+  /* Backgrounds, lines and decoration */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-line: var(--neutral-200);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+
+  /* The same names give text a colour that is readable on every panel, in light and in dark mode */
+  --text-color-accent: var(--accent-text);
+  --text-color-accent-dark: var(--primary);
+  --text-color-muted: var(--muted);
+  --text-color-neutral-300: var(--muted);
+  --text-color-neutral-400: var(--muted);
+  --text-color-neutral-500: var(--muted);
+  --text-color-neutral-600: var(--body);
+  --text-color-neutral-700: var(--strong);
+  --text-color-neutral-800: var(--strong);
+  --text-color-neutral-900: var(--strong);
+  --ring-color-accent: var(--accent-text);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  --font-weight-bold: var(--heading-weight);
+  --font-weight-semibold: var(--title-weight);
+
+  --text-2xl: calc(1.5rem * var(--heading-size));
+  --text-3xl: calc(1.875rem * var(--heading-size));
+  --text-4xl: calc(2.25rem * var(--heading-size));
+
+  --radius: calc(0.25rem * var(--round));
+  --radius-sm: calc(0.25rem * var(--round));
+  --radius-md: calc(0.375rem * var(--round));
+  --radius-lg: calc(0.5rem * var(--round));
+  --radius-xl: calc(0.75rem * var(--round));
+  --radius-2xl: calc(1rem * var(--round));
+  /* Buttons, menu entries and tags: a little round, or like a pill */
+  --radius-control: max(0.375rem * var(--round), var(--pill));
+  --radius-control-lg: max(0.5rem * var(--round), var(--pill));
+  /* Small round buttons, which stay square in a theme without round corners */
+  --radius-pill: calc(99rem * var(--round));
+
+  /* Width of the menu bar, the home page, other pages, and pages of running text */
+  --container-7xl: calc(80rem * var(--page-width));
+  --container-6xl: calc(72rem * var(--page-width));
+  --container-4xl: calc(56rem * var(--page-width));
+
+  /* Below the menu bar */
+  --shadow-bar: 0 4px 24px rgb(0 0 0 / calc(0.06 * var(--shade)));
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / calc(0.05 * var(--shade)));
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / calc(0.1 * var(--shade))), 0 2px 4px -1px rgb(0 0 0 / calc(0.06 * var(--shade)));
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / calc(0.1 * var(--shade))), 0 4px 6px -2px rgb(0 0 0 / calc(0.05 * var(--shade)));
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / calc(0.1 * var(--shade))), 0 10px 10px -5px rgb(0 0 0 / calc(0.04 * var(--shade)));
+}
+
+@theme {
+  --spacing: calc(0.25rem * var(--density));
+}
+
+/* Fonts for Chinese characters. They follow the Latin font of the theme, so that both kinds of text get their own. */
+:root {
+  --han-sans: sans-serif;
+  --han-serif: serif;
+  --han-kai: serif;
+}
+
+:root:lang(zh) {
+  --han-sans: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --han-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  --han-kai: "Kaiti SC", STKaiti, KaiTi, "LXGW WenKai", "AR PL UKai CN", var(--han-serif);
+}
+
+/* Also for a Chinese text on a page in another language */
+:root:lang(zh),
+[lang|="zh"] {
+  /* Chinese characters fill their whole line, so they need more space between lines, and none taken away between them */
+  --leading-tight: 1.4;
+  --leading-relaxed: 1.8;
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.7;
+  --text-base--line-height: 1.75;
+  --heading-tracking: 0;
+  text-autospace: normal;
+}
+
+:root:lang(zh-TW),
+:root:lang(zh-HK),
+:root:lang(zh-Hant) {
+  --han-sans: "PingFang TC", "Source Han Sans TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --han-serif: "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC", "Songti TC", PMingLiU, serif;
+  --han-kai: "Kaiti TC", BiauKai, DFKai-SB, var(--han-serif);
+}
+
+/* From 600 on, a grey is text on a light page, but a panel or a line behind "dark:", where bg-neutral-800 is what bg-neutral-100 is on a light page */
+:root {
+  --neutral-500: var(--muted);
+  --neutral-600: var(--body);
+  --neutral-700: var(--strong);
+  --neutral-800: var(--primary);
+  --neutral-900: var(--foreground);
+}
+
+:root.dark {
+  --neutral-600: var(--neutral-300);
+  --neutral-700: var(--neutral-200);
+  --neutral-800: var(--neutral-100);
+  --neutral-900: var(--neutral-50);
+}
+
+@layer base {
+  /* Places on the page come to rest below the menu bar, and so does what the Tab key leads to */
+  html {
+    scroll-padding-top: calc(var(--spacing) * 24);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+
+  /* Unlike "break-word", this also lets the boxes around a long word get narrower */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    overflow-wrap: anywhere;
+  }
+
+  :lang(zh) body {
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+/* In a layer, so that the owner's own CSS wins without tricks */
+@layer components {
+  .font-serif {
+    letter-spacing: var(--heading-tracking);
+  }
+
+  /*
+   * Cards. The theme decides whether they have a line around them (--card-sides), a line between them (--card-line), a
+   * colour of their own and a shadow. Plain ones have no room at the sides and no gap, only a line below each.
+   */
+  .card {
+    --shadow-float: 0 1px 3px rgb(0 0 0 / calc(0.04 * var(--shade))), 0 6px 20px rgb(0 0 0 / calc(0.04 * var(--shade)));
+    --shadow-float-hover: 0 2px 6px rgb(0 0 0 / calc(0.05 * var(--shade))), 0 12px 32px rgb(0 0 0 / calc(0.08 * var(--shade)));
+    --tone: var(--neutral-200);
+    border: 1px solid color-mix(in srgb, var(--tone) calc(var(--card-sides) * 100%), transparent);
+    border-bottom-color: color-mix(in srgb, var(--tone) calc(var(--card-line) * 100%), transparent);
+    border-radius: calc(0.75rem * var(--round) * var(--card-box));
+    background: var(--card-fill);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    @variant dark {
+      &:not(.card-small) {
+        --tone: var(--neutral-100);
+      }
+    }
+  }
+
+  .card:not(:has(> .card-body)),
+  .card-body {
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 6 * var(--card-box));
+  }
+
+  .card-small {
+    border-radius: calc(0.5rem * var(--round) * var(--card-box));
+    background: var(--card-fill-small);
+  }
+
+  .card-small:not(:has(> .card-body)),
+  .card-small > .card-body {
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4 * var(--card-box));
+  }
+
+  /* Without a box around the card, the picture keeps away from the line above it */
+  .card-picture {
+    margin-top: calc(var(--spacing) * 4 * (1 - var(--card-box)));
+  }
+
+  .card:hover {
+    background: var(--card-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .card-lift:hover {
+    scale: var(--lift);
+  }
+
+  .card-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--spacing) * 6 * var(--card-gap));
+  }
+
+  .card-list-small {
+    gap: calc(var(--spacing) * 4 * var(--card-gap));
+  }
+
+  /* Side by side they always need room between them */
+  .card-grid {
+    column-gap: calc(var(--spacing) * 5);
+  }
+
+  .card-list:not(.card-grid) > .card:last-child {
+    border-bottom-color: color-mix(in srgb, var(--tone) calc(var(--card-sides) * 100%), transparent);
+  }
+
+  /* It stays below the menu bar while the text next to it moves. Where it is too high for the window, it goes up, so that its end can be seen. */
+  .profile {
+    position: sticky;
+    top: clamp(2rem, calc(100vh - 31rem - var(--photo-size) * var(--photo-share, 1)), 6rem);
+  }
+
+  /* The box next to the photo */
+  .panel {
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4 * var(--card-box));
+    border-top: calc(1px * (1 - var(--card-box))) solid var(--neutral-200);
+    border-radius: calc(0.5rem * var(--round) * var(--card-box));
+    background: color-mix(in srgb, var(--panel) calc(var(--card-box) * 100%), transparent);
+    transition: scale 0.2s, box-shadow 0.2s;
+  }
+
+  .panel:hover {
+    scale: calc(1 + (var(--lift) - 1) * var(--card-box));
+    box-shadow: 0 8px 20px -8px rgb(0 0 0 / calc(0.25 * var(--shade) * var(--card-box)));
+  }
+
+  /* One of several choices, such as a tag or a year. A line below it shows which one is chosen. */
+  .choice {
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+    color: var(--body);
+    font-weight: 500;
+    line-height: 1.25rem;
+    overflow-wrap: anywhere;
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .choice:hover {
+    color: var(--accent-text);
+  }
+
+  .choice[aria-current],
+  .choice[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--primary);
+  }
+
+  .menu-mark {
+    border-radius: calc(var(--radius-control-lg) * var(--menu-box));
+    background: var(--menu-mark);
+    box-shadow: inset 0 -2px var(--menu-line);
+  }
+
+  /* How a page comes in. Plain CSS, so content shows up without waiting for JavaScript. Each thing moves once: what stands in
+     something that moves does not move by itself, because both together would look jerky. */
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(-100px);
+    }
+  }
+
+  :is(.animate-fade-up, .animate-fade-in) {
+    /* What comes after eight others is not on the screen yet, so nobody should wait for it */
+    --wait: calc(min(var(--section, 0) + var(--place, 0), 8) * var(--pace, 0.07s));
+    animation: appear 0.5s ease-out var(--wait) backwards;
+  }
+
+  .animate-fade-up {
+    animation:
+      appear 0.5s ease-out var(--wait) backwards,
+      rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--wait) backwards;
+  }
+
+  /* On the way back, visitors see at once what they have already seen */
+  [data-arrival~="back"] {
+    --pace: 0s;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s ease-out backwards;
+  }
+
+  [data-inside] .animate-slide-down {
+    animation: none;
+  }
+
+  /* Menus. The one with all pages unfolds over the width of a phone, and its entries come in from the left. The others are boxes. */
+  @keyframes menu-box {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.95);
+    }
+  }
+
+  @keyframes menu-sheet {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100%);
+    }
+  }
+
+  @keyframes menu-entry {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+  }
+
+  .menu > :not(summary) {
+    transform-origin: top right;
+  }
+
+  /* Some browsers would play this while the menu is still closed */
+  .menu[open] > :not(summary) {
+    animation: menu-box 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* It stays until it has folded up */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu::details-content {
+      transition: content-visibility 0.2s allow-discrete;
+    }
+  }
+
+  .menu:not([open]) > :not(summary) {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  @media (width < 64rem) {
+    /* With room for its shadow */
+    .menu > .menu-sheet {
+      clip-path: inset(0 0 -3rem);
+    }
+
+    .menu[open] > .menu-sheet {
+      animation-name: menu-sheet;
+    }
+
+    .menu[open] > .menu-sheet > * {
+      animation: menu-entry 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--place) * 0.04s) backwards;
+    }
+
+    .menu:not([open]) > .menu-sheet {
+      clip-path: inset(0 0 100%);
+      transform: none;
+      transition: opacity 0.2s, clip-path 0.2s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--neutral-100);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--neutral-300);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-400);
+  }
+}
+
+@media print {
+  :root,
+  :root.dark {
+    color-scheme: light;
+    --background: #fff;
+    --surface: #fff;
+    --card: #fff;
+    --panel: #fff;
+    --chip: #fff;
+    --code: #fff;
+    --neutral-50: #fff;
+    --neutral-100: #fff;
+    --neutral-200: #bbb;
+    --foreground: #000;
+    --primary: #000;
+    --strong: #000;
+    --body: #000;
+    --muted: #333;
+    --accent-text: #000;
+    --ink-violet: #8a3fb0;
+    --ink-green: #24773f;
+    --ink-amber: #a35a0c;
+    --ink-blue: #2a5bc7;
+    --ink-teal: #1d6f73;
+    --ink-red: #b3261e;
+    --shade: 0;
+  }
+
+  nav,
+  footer,
+  button:not(.prints),
+  :has(> input):not(.task-list-item) {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  main * {
+    animation: none !important;
+    min-height: 0 !important;
+  }
+
+  /* The photo and contacts would lie over the text below them */
+  .sticky {
+    position: static;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    break-after: avoid;
+  }
+
+  .rounded-lg,
+  .rounded-xl {
+    break-inside: avoid;
+  }
+
+  /* Nothing scrolls on paper, so lines break and tables get smaller */
+  .markdown-article {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .markdown :is(.code, pre, .table-box, .katex-display) {
+    overflow: visible;
+    margin-inline: 0 !important;
+    background: none;
+  }
+
+  .markdown .code-head {
+    break-after: avoid;
+  }
+
+  .markdown pre code {
+    width: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 9pt;
+  }
+
+  .markdown table {
+    font-size: 0.75em;
+  }
+
+  .markdown .table-box :is(th, td) {
+    padding-inline: 0.4em;
+  }
+
+  .markdown .table-box :is(th, td):not(.number) {
+    white-space: normal;
+  }
+
+  .markdown .katex-display,
+  .markdown .katex-display > .katex {
+    white-space: normal;
+  }
+
+  .markdown .task-list-item input {
+    print-color-adjust: exact;
+  }
+
+  .markdown .callout {
+    border: 1px solid var(--neutral-200);
+    background: none;
+  }
+
+  .markdown :is(figure, .callout, tr) {
+    break-inside: avoid;
+  }
+
+  .markdown figure img {
+    max-width: min(100%, 14cm * var(--ratio, 10));
+  }
+
+  /* Closed parts are part of the text */
+  .markdown details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  .markdown summary {
+    padding-left: 0;
+  }
+
+  .markdown .heading-link,
+  .markdown summary::before,
+  .markdown summary::after,
+  .markdown .video-play {
+    display: none;
+  }
+
+  /* A video leaves its address */
+  .markdown video {
+    display: none;
+  }
+
+  .markdown .video-start,
+  .markdown .video[data-address]::before {
+    aspect-ratio: auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .markdown .video[data-address]::before {
+    display: block;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+    content: attr(data-address);
+    font-size: 0.875rem;
+  }
+
+  .markdown .video-start .video-site {
+    position: static;
+  }
+
+  .markdown .video-start::after {
+    content: ": " attr(href);
+  }
+}

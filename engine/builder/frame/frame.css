@@ -1,0 +1,16 @@
+[data-pointed] {
+  outline: 2px solid #0a84b8;
+  outline-offset: 3px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+[data-hint] {
+  opacity: 0.45;
+}
+
+/* A page comes in as on the website when it opens. After that, every letter that is typed draws it again, and what is new in it is there at once. */
+:root:not([data-opens]) main * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}

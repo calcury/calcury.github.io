@@ -1,0 +1,1 @@
+I develop numerical methods for quantum and statistical physics, with a focus on open quantum systems. My work includes six [published papers](/publications), a bachelor's thesis, and open-source software that other groups use.

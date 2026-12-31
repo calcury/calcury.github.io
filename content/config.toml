@@ -1,0 +1,180 @@
+# Settings of your website. All fields: https://github.com/xyjoey/PRISM/wiki/All-fields
+# 网站设置，全部字段的中文说明：https://github.com/xyjoey/PRISM/wiki/全部字段
+#
+# A line that starts with # has no effect. To use an example, delete the # in front of each of its lines.
+
+[site]
+title = "Jiale Liu"
+description = "Jiale Liu is a PhD student in computational physics at the University of Example."
+favicon = "/favicon.svg"
+# The date at the bottom is the day on which the website was made. This line shows another text there.
+# last_updated = "December 2026"
+# The address of your finished website. RSS, search engines, Google Scholar and previews of shared links need it.
+# url = "https://username.github.io"
+
+[author]
+name = "Jiale Liu"
+# Other spellings of your name in papers, so that they stand out too
+aliases = ["J. Liu", "刘嘉乐"]
+title = "PhD Student in Computational Physics"
+institution = "University of Example"
+avatar = "/bio.jpg"
+# avatar_size = 80              # in percent of the usual size
+# avatar_shape = "circle"       # or "rounded" (as now), "square"
+# avatar_position = "50% 20%"   # which part of a photo that is not square stays visible
+# avatar_link = "/cv"           # what a click on the photo opens
+
+[social]
+# The icons under your name, in this order. An empty line shows no icon.
+email = "john.doe@example.com"
+location = "City, Country"
+location_url = "https://maps.google.com"
+location_details = [
+  "Room 123, Science Building,",
+  "University Avenue, City, Country"
+]
+google_scholar = "https://scholar.google.com"
+orcid = "https://orcid.org"
+github = "https://github.com"
+linkedin = "https://linkedin.com"
+# Many more work the same way, such as x, bluesky, mastodon, semantic_scholar, dblp, researchgate, zhihu, wechat, phone
+# and cv. Write the address, or only your name or number there.
+
+# Links of your own, with any icon from https://v0.lucide.dev/icons
+# With detail, visitors see a text when they point at the icon or tap on it.
+[[links]]
+label = "Our group"
+url = "https://example.com/group"
+icon = "flask-conical"
+
+[[links]]
+label = "Office hours"
+detail = "Tuesday, 14:00 to 16:00, Room 123"
+icon = "clock"
+
+[features]
+# The like button under your photo. It only remembers the click in the visitor's browser and counts nothing.
+enable_likes = true
+# Shows all pages below each other on the home page. The blog keeps its own page.
+enable_one_page_mode = false
+
+# What you leave out here comes from the theme
+[theme]
+# classic, clay, mono, silver, indigo, paper, ivy or rosewood
+name = "classic"
+# Your own colour for links and buttons, such as "#1e5aa8". It is made darker or lighter where it would be hard to read.
+# accent = "#1e5aa8"
+# What visitors see first: system (as their device is set), light or dark
+mode = "system"
+# switcher = false      # takes away the button for light and dark
+# font = "georgia"      # or source-serif, garamond, palatino, stix, system, inter, geist, helvetica, atkinson
+# radius = "medium"     # round corners: none, small, medium or large
+# width = "normal"      # of the page: narrow, normal or wide
+# density = "normal"    # space between things: compact, normal or spacious
+# For everything else, write CSS into the file content/custom.css.
+
+# Other colours in dark mode
+# [theme.dark]
+# accent = "gold"
+
+# Languages. content/ is in the default language, and content_zh/ is the translation into zh.
+[i18n]
+# false for a website in only one language, the default one
+enabled = true
+locales = ["zh", "en"]
+default_locale = "en"
+# How the home page opens: "auto" is the language of the visitor's browser, "fixed" is fixed_locale for everyone
+mode = "auto"
+fixed_locale = "en"
+# Remembers which language a visitor chose
+persist = true
+# Shows the button for the language at the top
+switcher = true
+
+[i18n.labels]
+zh = "中文"
+en = "English"
+
+# The menu, in this order. Each page is a file in content/: target = "cv" is content/cv.toml.
+# To remove a page, delete its block here and in content_zh/config.toml, and then its files.
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "Projects"
+type = "page"
+target = "projects"
+href = "/projects"
+
+# The posts are the files in content/blog/
+[[navigation]]
+title = "Blog"
+type = "page"
+target = "blog"
+href = "/blog"
+
+[[navigation]]
+title = "Teaching"
+type = "page"
+target = "teaching"
+href = "/teaching"
+
+[[navigation]]
+title = "Awards"
+type = "page"
+target = "awards"
+href = "/awards"
+
+[[navigation]]
+title = "CV"
+type = "page"
+target = "cv"
+href = "/cv"
+
+# A menu entry can also open another website or a file such as "/slides/talk.pdf". All entries can have an icon.
+# With hidden = true, a page is online but not in the menu.
+# [[navigation]]
+# title = "Lab"
+# type = "link"
+# href = "https://example.com"
+# icon = "flask-conical"
+
+# The bottom of the page has the date and "Built with PRISM". A text and links of your own can stand above them.
+[footer]
+# text = "© Jiale Liu"
+# show_date = false     # leaves out the date
+
+# [[footer.links]]
+# label = "Privacy"
+# url = "https://example.com/privacy"
+
+# Badges on papers, cards and posts: write badges = {Best Paper, Oral} into a paper. Here you can choose their text and colour.
+[[badges]]
+name = "Best Paper"
+label = "🏆 Best Paper"
+color = "goldenrod"
+
+[[badges]]
+name = "Oral"
+color = "#0a7d4f"
+
+[[badges]]
+name = "Spotlight"
+color = "steelblue"
+
+# Other words for the interface
+# [text]
+# profile.like = "Say hi"
+
+# Code for the head of every page, such as visitor statistics. It can also be in the file content/head.html.
+# [head]
+# html = """<script defer src="https://stats.example/count.js"></script>"""

@@ -1,6 +1,77 @@
-/* Smooth transitions across interactive elements */
 html {
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+/* Leave room for the header, the taller translated profile and the footer. */
+.profile {
+  position: static;
+}
+
+@media screen and (min-width: 64rem) and (min-height: 62rem) {
+  .profile {
+    position: sticky;
+    top: calc(var(--spacing) * 28);
+  }
+}
+
+/* Let short pages end at the footer without an extra viewport of space. */
+@media screen {
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  #main-content,
+  #main-content > .min-h-screen {
+    min-height: 0;
+  }
+
+  #main-content {
+    flex: 1;
+  }
+}
+
+#root > footer {
+  background: var(--background);
+  border-color: var(--neutral-200);
+}
+
+#root > footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+#root > footer > div > div {
+  margin: 0;
+}
+
+#root > footer a:hover {
+  color: var(--accent-text);
+}
+
+#root > footer a + span {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  #root > footer > div,
+  #root > footer > div > div:last-child {
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+@media (width < 40rem) {
+  #root > footer > div {
+    flex-direction: column;
+  }
 }
 
 /* Softer styling for the floating hover highlight in the top navigation bar */

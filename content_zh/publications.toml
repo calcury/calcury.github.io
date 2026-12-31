@@ -1,3 +1,7 @@
-type = "text"
+type = "page"
 title = "论文"
+
+[[sections]]
+type = "custom"
+component = "LookingAhead"
 source = "looking-ahead.md"

@@ -1,3 +1,10 @@
-type = "text"
+type = "page"
 title = "Blog"
+
+[[sections]]
+type = "custom"
+component = "LookingAhead"
 source = "looking-ahead.md"
+
+[sections.props]
+blog = true

@@ -5,7 +5,7 @@
 
 [site]
 title = "Shengqin Jiang"
-description = "Shengqin Jiang is a Computer Science undergraduate."
+description = "Shengqin Jiang is a Computer Science undergraduate at the University of Nottingham, Ningbo China."
 favicon = "/favicon.svg"
 # The date at the bottom is the day on which the website was made. This line shows another text there.
 # last_updated = "December 2026"
@@ -17,8 +17,8 @@ name = "Shengqin Jiang"
 # Other spellings of your name in papers, so that they stand out too
 aliases = ["S. Jiang", "蒋圣钦"]
 title = "Computer Science Undergraduate"
-# institution = ""
-# avatar = "/bio.jpg"
+institution = "University of Nottingham, Ningbo China"
+avatar = "/bio.jpg"
 # avatar_size = 80              # in percent of the usual size
 # avatar_shape = "circle"       # or "rounded" (as now), "square"
 # avatar_position = "50% 20%"   # which part of a photo that is not square stays visible
@@ -27,9 +27,30 @@ title = "Computer Science Undergraduate"
 [social]
 # The icons under your name, in this order. An empty line shows no icon.
 email = "calcury@163.com"
+location = "City, Country"
+location_url = "https://maps.google.com"
+location_details = [
+  "Room 123, Science Building,",
+  "University Avenue, City, Country"
+]
+google_scholar = "https://scholar.google.com"
+orcid = "https://orcid.org"
 github = "https://github.com/calcury"
+linkedin = "https://www.linkedin.com/in/calcury"
 # Many more work the same way, such as x, bluesky, mastodon, semantic_scholar, dblp, researchgate, zhihu, wechat, phone
 # and cv. Write the address, or only your name or number there.
+
+# Links of your own, with any icon from https://v0.lucide.dev/icons
+# With detail, visitors see a text when they point at the icon or tap on it.
+[[links]]
+label = "Our group"
+url = "https://example.com/group"
+icon = "flask-conical"
+
+[[links]]
+label = "Office hours"
+detail = "Tuesday, 14:00 to 16:00, Room 123"
+icon = "clock"
 
 [features]
 # The like button under your photo. It only remembers the click in the visitor's browser and counts nothing.
@@ -81,6 +102,43 @@ title = "About"
 type = "page"
 target = "about"
 href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "Projects"
+type = "page"
+target = "projects"
+href = "/projects"
+
+# The posts are the files in content/blog/
+[[navigation]]
+title = "Blog"
+type = "page"
+target = "blog"
+href = "/blog"
+
+[[navigation]]
+title = "Teaching"
+type = "page"
+target = "teaching"
+href = "/teaching"
+
+[[navigation]]
+title = "Awards"
+type = "page"
+target = "awards"
+href = "/awards"
+
+[[navigation]]
+title = "CV"
+type = "page"
+target = "cv"
+href = "/cv"
 
 # A menu entry can also open another website or a file such as "/slides/talk.pdf". All entries can have an icon.
 # With hidden = true, a page is online but not in the menu.

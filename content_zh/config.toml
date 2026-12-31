@@ -5,13 +5,32 @@
 
 [site]
 title = "蒋圣钦"
-description = "蒋圣钦，计算机科学本科生。"
+description = "蒋圣钦，宁波诺丁汉大学计算机科学本科生。"
 # 页脚默认显示网站生成日期，也可在此填写其他文字。
 # last_updated = "2026 年 12 月"
 
 [author]
 name = "蒋圣钦"
 title = "计算机科学本科生"
+institution = "宁波诺丁汉大学"
+
+[social]
+location = "城市，国家"
+location_details = [
+  "理科楼 123 室，",
+  "大学路，城市，国家"
+]
+
+# 中文页面的链接。指向或点按图标时，显示 detail 中的文字。
+[[links]]
+label = "课题组"
+url = "https://example.com/group"
+icon = "flask-conical"
+
+[[links]]
+label = "答疑时间"
+detail = "周二 14:00 到 16:00，123 室"
+icon = "clock"
 
 # 菜单，按此顺序显示。中文菜单需完整列出，不沿用 content/config.toml。
 # 删除页面时，先删除此处和 content/config.toml 中对应的块，再删除页面文件。
@@ -20,6 +39,42 @@ title = "关于我"
 type = "page"
 target = "about"
 href = "/"
+
+[[navigation]]
+title = "论文"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "项目"
+type = "page"
+target = "projects"
+href = "/projects"
+
+[[navigation]]
+title = "博客"
+type = "page"
+target = "blog"
+href = "/blog"
+
+[[navigation]]
+title = "教学"
+type = "page"
+target = "teaching"
+href = "/teaching"
+
+[[navigation]]
+title = "奖项"
+type = "page"
+target = "awards"
+href = "/awards"
+
+[[navigation]]
+title = "简历"
+type = "page"
+target = "cv"
+href = "/cv"
 
 # 菜单项也可链接其他网站或文件，如 "/slides/talk.pdf"，并可设置图标。
 # 设置 hidden = true 后，页面仍在线，但不在菜单中显示。

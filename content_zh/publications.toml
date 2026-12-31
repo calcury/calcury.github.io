@@ -1,0 +1,20 @@
+type = "publication"
+title = "论文"
+description = "我撰写和参与的论文。"
+source = "publications.bib"
+
+# 排序、分组、筛选等选项沿用 content/publications.toml，在此处填写则只影响中文页面。
+# 全部选项：https://github.com/xyjoey/PRISM/wiki/论文
+
+# 按钮的中文名称，图标沿用 content/publications.toml。
+[[buttons]]
+field = "poster"
+label = "海报"
+
+[[buttons]]
+field = "dataset"
+label = "数据集"
+
+[[buttons]]
+field = "project"
+label = "项目主页"

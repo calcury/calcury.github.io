@@ -34,7 +34,7 @@ linkedin = "https://www.linkedin.com/in/calcury"
 
 [features]
 # The like button under your photo. It only remembers the click in the visitor's browser and counts nothing.
-enable_likes = true
+enable_likes = false
 # Shows all pages below each other on the home page. The blog keeps its own page.
 enable_one_page_mode = true
 
